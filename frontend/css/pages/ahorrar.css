@@ -1,5 +1,12 @@
+.selector-idioma {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 99999;
+}
+
 .selector-idioma select {
-    padding: 8px 12px;
+    padding: 10px 14px;
     border: 1px solid #ccc;
     border-radius: 8px;
     background-color: white;

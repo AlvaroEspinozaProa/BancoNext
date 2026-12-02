@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DinBank — Movimientos</title>
+    <title data-titulo="Titulo_movimientos">DinBank — Movimientos</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="../css/pages/movimientos.css">
     <link rel="stylesheet" href="../css/app.css">
@@ -13,22 +13,23 @@
         <aside class="sidebar" aria-label="Navegación principal">
             <a class="brand" href="dashboard.html"><img src="../assets/brand/logo-dinbank.svg" alt="DinBank"></a>
             <nav class="menu">
-                <a class="menu-item" href="dashboard.html">⌂ <span>Inicio</span></a>
-                <a class="menu-item" href="transferir.html">⇄ <span>Transferir</span></a>
-                <a class="menu-item" href="ahorrar.html">↗ <span>Ahorrar</span></a>
-                <a class="menu-item" href="metas.html">◎ <span>Mis metas</span></a>
-                <a class="menu-item active" href="#movimientos">⌁ <span>Movimientos</span></a>
-                <a class="menu-item" href="configuracion.html">⚙ <span>Configuración</span></a>
+                <a class="menu-item" href="dashboard.html">⌂ <span data-idioma="Inicio">Inicio</span></a>
+                <a class="menu-item" href="transferir.html">⇄ <span data-idioma="Transferir">Transferir</span></a>
+                <a class="menu-item" href="ahorrar.html">↗ <span data-idioma="Ahorrar">Ahorrar</span></a>
+                <a class="menu-item" href="metas.html">◎ <span data-idioma="Mis_metas">Mis metas</span></a>
+                <a class="menu-item active" href="#movimientos">⌁ <span data-idioma="Movimientos">Movimientos</span></a>
+                <a class="menu-item" href="configuracion.html">⚙ <span data-idioma="Configuración">Configuración</span></a>
             </nav>
-            <div class="sidebar-footer"><i></i> Todo en orden</div>
+            <div class="sidebar-footer"><i></i> <span data-idioma="Todo_en_orden">Todo en orden</span></div>
         </aside>
 
         <main id="movimientos" class="main-content">
-<header class="topbar"><div><a class="back-link" href="dashboard.html">← Volver al inicio</a><h1>Movimientos</h1><p>Revisá la actividad de tu cuenta simulada.</p></div><div class="avatar">⌁</div></header><section class="balance-card card"><div><p class="eyebrow">TU CUENTA</p><h2>Tu actividad, en un solo lugar</h2><p>Ingresos y transferencias simuladas.</p></div><img src="../assets/illustrations/dino-movimientos.png" alt=""></section><section class="toolbar"><div><p class="eyebrow">HISTORIAL</p><h2>Últimos movimientos</h2></div></section><section class="content-grid"><div id="listaMovimientos" class="movements-card card" aria-live="polite">Cargando…</div></section>
+<header class="topbar"><div><a class="back-link" href="dashboard.html">← <span data-idioma="Volver_al_inicio">Volver al inicio</span></a><h1 data-idioma="Movimientos">Movimientos</h1><p data-idioma="Revisá_la_actividad_de_tu_cuenta_simulada">Revisá la actividad de tu cuenta simulada.</p></div><div class="avatar">⌁</div></header><section class="balance-card card"><div><p class="eyebrow" data-idioma="TU_CUENTA">TU CUENTA</p><h2 data-idioma="Tu_actividad_en_un_solo_lugar">Tu actividad, en un solo lugar</h2><p data-idioma="Ingresos_y_transferencias_simuladas">Ingresos y transferencias simuladas.</p></div><img src="../assets/illustrations/dino-movimientos.png" alt=""></section><section class="toolbar"><div><p class="eyebrow" data-idioma="HISTORIAL">HISTORIAL</p><h2 data-idioma="Últimos_movimientos">Últimos movimientos</h2></div></section><section class="content-grid"><div id="listaMovimientos" class="movements-card card" aria-live="polite" data-idioma="Cargando_movimientos">Cargando…</div></section>
         </main>
     </div>
     <script type="module" src="../js/banca.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script src="../js/animaciones.js"></script>
+    <script src="../js/idioma.js"></script>
 </body>
 </html>
