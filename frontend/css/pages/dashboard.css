@@ -1,5 +1,22 @@
 /* Maqueta visual de referencia: no forma parte del frontend de los alumnos. */
 
+.selector-idioma {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 99999;
+}
+
+.selector-idioma select {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+}
+
 :root { --ink: #11251f; --muted: #6b7974; --line: #e5ece8; --green: #1eae72; --mint: #dff9eb; --blue: #123b53; --navy: #0d2735; --paper: #fff; --bg: #eff5f3; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
