@@ -220,16 +220,12 @@ const traducciones = {
 function cambiarIdioma(idioma) {
     const textos = traducciones[idioma];
 
-
     if (!textos) return;
-
 
     document.documentElement.lang = idioma;
 
-
     document.querySelectorAll("[data-idioma]").forEach(elemento => {
         const clave = elemento.dataset.idioma;
-
 
         if (textos[clave]) {
             if (clave === "horarios_contacto") {
@@ -240,23 +236,13 @@ function cambiarIdioma(idioma) {
         }
     });
 
-
     document.querySelectorAll("[data-placeholder]").forEach(elemento => {
         const clave = elemento.dataset.placeholder;
-
 
         if (textos[clave]) {
             elemento.placeholder = textos[clave];
         }
     });
-
-
-    localStorage.setItem("idioma", idioma);
-    document.dispatchEvent(
-    new CustomEvent("idiomaCambiado", {
-        detail: idioma
-    })
-);
 
     const titulo = document.querySelector("title");
 
@@ -264,24 +250,37 @@ function cambiarIdioma(idioma) {
         titulo.textContent = "DinBank — " + textos[titulo.dataset.titulo];
     }
 
+    localStorage.setItem("idioma", idioma);
+
+    document.dispatchEvent(
+        new CustomEvent("idiomaCambiado", {
+            detail: idioma
+        })
+    );
+
+    // Actualizar selector si existe
+    const selector = document.getElementById("idioma");
+
+    if (selector) {
+        selector.value = idioma;
+    }
 }
 
 
+// Recuperar idioma guardado
+const idiomaGuardado = localStorage.getItem("idioma") || "es";
+
+// Aplicar idioma automáticamente en todas las páginas
+cambiarIdioma(idiomaGuardado);
+
+
+// Detectar cambios en el selector
 const selector = document.getElementById("idioma");
 
-if (selector) {
-    const idiomaGuardado = localStorage.getItem("idioma") || "es";
+const selectorIdioma = document.getElementById("idioma");
 
-    selector.value = idiomaGuardado;
-    cambiarIdioma(idiomaGuardado);
-
-    selector.addEventListener("change", function () {
+if (selectorIdioma) {
+    selectorIdioma.addEventListener("change", function () {
         cambiarIdioma(this.value);
     });
-}
-
-const titulo = document.querySelector("title");
-
-if (titulo) {
-    titulo.textContent = "DinBank — " + textos["Configuración"];
-}
+};
