@@ -14,7 +14,9 @@ DinBank es una aplicación educativa de banca simulada. Permite practicar la adm
 - Consulta de movimientos recientes.
 - Metas personales y proyección de ahorro.
 
-Las proyecciones y las metas no modifican el saldo. Las cuentas nuevas comienzan con saldo cero.
+Las proyecciones y las metas no modifican el saldo. Las cuentas nuevas comienzan con $200.000 simulados.
+
+Para compartir la aplicación, usá el [código QR de DinBank](docs/qr-dinbank.png), que abre la página publicada.
 
 ## Tecnologías
 

@@ -6,4 +6,4 @@
 4. Desde la raíz del repositorio ejecutá `python -m http.server 8000` y abrí http://localhost:8000/frontend/.
 5. Iniciá sesión con un usuario, depositá dinero ficticio y usá el número de cuenta de otro usuario para probar una transferencia simulada.
 
-Las cuentas empiezan con saldo cero. El dinero es ficticio; los registros anteriores de transferencias no alteran los saldos nuevos. La prueba `supabase/prueba_banca.sql` termina con rollback y no conserva sus usuarios de prueba.
+Las cuentas nuevas empiezan con $200.000 simulados. En una base existente, ejecutá también `supabase/saldo_inicial.sql` en el SQL Editor para activar ese saldo; no modifica cuentas existentes. El dinero es ficticio. La prueba `supabase/prueba_banca.sql` termina con rollback y no conserva sus usuarios de prueba.

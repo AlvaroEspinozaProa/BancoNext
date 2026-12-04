@@ -1,7 +1,7 @@
 -- Simulación bancaria: saldos y movimientos independientes de los registros anteriores.
 create table if not exists public.dinbank_cuentas (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  saldo numeric(12,2) not null default 0 check (saldo >= 0)
+  saldo numeric(12,2) not null default 200000 check (saldo >= 0)
 );
 create table if not exists public.dinbank_operaciones (
   id bigint generated always as identity primary key,
