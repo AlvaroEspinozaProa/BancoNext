@@ -101,3 +101,25 @@ input { max-width: 100%; }
  .profile-details { flex-wrap: wrap; overflow-wrap: anywhere; }
  .selector-idioma { position: static; text-align: right; padding: 8px 16px 0; }
 }
+
+/* Navegación compartida y selector de idioma. */
+.mobile-bar, .menu-close, .menu-backdrop { display: none; }
+.sidebar-language { display: grid; gap: 8px; margin-top: 28px; color: #c7d8d5; font-size: 12px; font-weight: 700; }
+.sidebar-language select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #597875; border-radius: 10px; background: #173b43; color: #fff; font: inherit; }
+select:focus-visible { outline: 3px solid #66d5a1; outline-offset: 3px; }
+@media (max-width: 900px) {
+ .mobile-bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 10px 16px; background: #0d2735; }
+ .mobile-bar img { display: block; width: 145px; }
+ .menu-toggle, .menu-close { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #4d716c; border-radius: 10px; background: transparent; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+ .menu-close { position: absolute; top: 16px; right: 16px; }
+ .sidebar { position: fixed !important; inset: 0 auto 0 0 !important; z-index: 1002; width: min(300px, 85vw) !important; height: 100dvh; overflow-y: auto; padding: 25px 20px !important; box-shadow: 12px 0 35px #071d1db3; }
+ .sidebar .brand { margin-top: 7px; }
+ .sidebar .menu { display: grid !important; gap: 5px; margin-top: 38px; overflow: visible; padding: 0; }
+ .sidebar .menu-item { padding: 12px !important; font-size: 15px; white-space: normal; }
+ .sidebar-language { margin-top: 24px; }
+ .menu-ready .sidebar { translate: -110% 0; visibility: hidden; transition: translate .22s ease, visibility .22s; }
+ .menu-ready body.menu-abierto .sidebar { translate: 0; visibility: visible; }
+ .menu-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 1001; background: #061c25a8; }
+ body.menu-abierto { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-ready .sidebar { transition: none; } }
