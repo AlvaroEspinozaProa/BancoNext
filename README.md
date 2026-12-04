@@ -45,6 +45,7 @@ python -m unittest discover backend_calculos/tests
 node frontend/tests/ahorro.test.cjs
 node frontend/tests/login.test.cjs
 node frontend/tests/registro.test.cjs
+node frontend/tests/banca-carga.test.cjs
 ```
 
 La prueba `supabase/prueba_banca.sql` verifica las operaciones de la base de datos dentro de una transacción que termina en rollback. Ejecutala únicamente en un proyecto de prueba.

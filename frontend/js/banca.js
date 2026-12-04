@@ -11,23 +11,23 @@ document.addEventListener("DOMContentLoaded", async () => {
         const respuesta = await supabase.auth.getUser();
         if (respuesta.error || !respuesta.data.user) { location.replace("../index.html"); return; }
         user = respuesta.data.user;
-        const { data: perfil } = await supabase.from("dinbank_profiles").select("nombre").eq("id", user.id).maybeSingle();
+        document.body.hidden = false;
+        const perfilPendiente = supabase.from("dinbank_profiles").select("nombre").eq("id", user.id).maybeSingle();
+        document.getElementById("formDeposito")?.addEventListener("submit", operar);
+        document.getElementById("formTransferencia")?.addEventListener("submit", operar);
+        document.getElementById("formMeta")?.addEventListener("submit", guardarMeta);
+        const [{ data: perfil }] = await Promise.all([perfilPendiente, actualizar()]);
         const nombre = perfil?.nombre || user.email;
         asignar("nombreUsuario", nombre);
         asignar("correoUsuario", user.email);
 
         asignar("avatar", nombre.charAt(0).toUpperCase());
         asignar("fecha", new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }).toUpperCase());
-        document.body.hidden = false;
         document.getElementById("cerrarSesion")?.addEventListener("click", async () => {
             const { error } = await supabase.auth.signOut();
             if (error) { alert("No se pudo cerrar la sesión."); return; }
             location.replace("../index.html");
         });
-        await actualizar();
-        document.getElementById("formDeposito")?.addEventListener("submit", operar);
-        document.getElementById("formTransferencia")?.addEventListener("submit", operar);
-        document.getElementById("formMeta")?.addEventListener("submit", guardarMeta);
     } catch (error) {
         document.body.hidden = false;
         document.body.textContent = "No se pudo comprobar la sesión. Recargá para volver a intentarlo.";
@@ -35,13 +35,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     async function actualizar() {
-        const { data: cuenta, error } = await supabase.from("dinbank_cuentas").select("saldo,numero").maybeSingle();
+        const lista = document.getElementById("listaMovimientos");
+        const [cuentaRespuesta, movimientosRespuesta, , proyeccionRespuesta] = await Promise.all([
+            supabase.from("dinbank_cuentas").select("saldo,numero").maybeSingle(),
+            lista ? supabase.from("dinbank_operaciones").select("tipo,monto,contraparte,created_at").order("created_at", { ascending: false }).limit(20) : null,
+            document.getElementById("metaResumen") || document.getElementById("listaMetas") ? cargarMetas() : null,
+            document.getElementById("proyeccion") ? supabase.from("dinbank_simulaciones_ahorros").select("ahorro_proyectado").order("created_at", { ascending: false }).limit(1).maybeSingle() : null
+        ]);
+        const { data: cuenta, error } = cuentaRespuesta;
         if (error || !cuenta) { asignar("saldoUsuario", "No disponible"); asignar("mensaje", "No se pudo cargar la cuenta."); return; }
         asignar("saldoUsuario", dinero(cuenta.saldo));
         asignar("numeroCuenta", String(cuenta.numero).padStart(6, "0"));
-        const lista = document.getElementById("listaMovimientos");
         if (lista) {
-            const { data, error: fallo } = await supabase.from("dinbank_operaciones").select("tipo,monto,contraparte,created_at").order("created_at", { ascending: false }).limit(20);
+            const { data, error: fallo } = movimientosRespuesta;
             lista.replaceChildren();
             if (fallo) lista.textContent = "No se pudieron cargar los movimientos.";
             else if (!data.length) lista.textContent = "Todavía no tenés movimientos.";
@@ -54,9 +60,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 info.append(nombre, fecha); item.append(info, importe); lista.append(item);
             });
         }
-        if (document.getElementById("metaResumen") || document.getElementById("listaMetas")) await cargarMetas();
-        if (document.getElementById("proyeccion")) {
-            const { data } = await supabase.from("dinbank_simulaciones_ahorros").select("ahorro_proyectado").order("created_at", { ascending: false }).limit(1).maybeSingle();
+        if (proyeccionRespuesta) {
+            const { data } = proyeccionRespuesta;
             if (data) asignar("proyeccion", dinero(data.ahorro_proyectado));
         }
     }
